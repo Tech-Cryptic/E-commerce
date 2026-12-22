@@ -116,7 +116,7 @@ const IMG = {
   ip17_pro_2:     APPLE('iphone-17-pro-finish-select-202509-6-3inch-desertTitanium'),
   ip17_air:       APPLE('iphone-17-air-finish-select-202509-6-5inch-black'),
   ip17_air_2:     APPLE('iphone-17-air-finish-select-202509-6-5inch-skyblue'),
-  ip17:           APPLE('iphone-17-finish-select-202509-6-3inch-black'),
+  ip17:           '/images/apple-pdp/iphone-17-black.jpg',
   ip17_2:         APPLE('iphone-17-finish-select-202509-6-3inch-ultramarine'),
   // iPhone 16 series — use local images as primary
   ip16_pro_max:   LOCAL.ip16_pm_black,
@@ -147,9 +147,8 @@ const IMG = {
   ip12:           LOCAL.ip12_black,
   ip11:           LOCAL.ip11_p_grey,
 
-  // ── Samsung Flagships — Samsung IS Image Server (official CDN, no hotlink block)
-  // Note: Galaxy S26 does not yet exist — using S25 series images as visual proxies
-  ss26_ultra:     SAMSUNG('uk/2501/gallery/uk-galaxy-s25-ultra-sm-s938bzkgeub-thumb-540218610'),
+  // ── Samsung Flagships — Official Samsung IS Image Server
+  ss26_ultra:     '/images/hero/galaxy-s26-ultra.png',
   ss26_plus:      SAMSUNG('uk/2501/gallery/uk-galaxy-s25-sm-s936bzkgeub-thumb-540218610'),
   ss26:           SAMSUNG('uk/2501/gallery/uk-galaxy-s25-sm-s931bzkgeub-thumb-540218610'),
   ss25_ultra:     SAMSUNG('uk/2501/gallery/uk-galaxy-s25-ultra-sm-s938bzkgeub-thumb-540218610'),

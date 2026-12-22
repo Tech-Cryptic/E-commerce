@@ -209,7 +209,7 @@ export default function ProductDetail() {
             <div className="aspect-square rounded-3xl border border-gray-100 bg-gray-50/80 dark:bg-zinc-900/60 overflow-hidden p-8 flex items-center justify-center shadow-sm transition-all duration-300">
               <img
                 key={activeImage}
-                src={activeImage}
+                src={activeImage || "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200' fill='none'><rect width='200' height='200' rx='24' fill='%23f1f5f9'/><rect x='60' y='28' width='80' height='144' rx='18' stroke='%2394a3b8' stroke-width='4' fill='%23ffffff'/><circle cx='100' cy='154' r='4' fill='%2364748b'/><rect x='86' y='40' width='28' height='4' rx='2' fill='%2394a3b8'/></svg>"}
                 alt={product.name}
                 onError={(e) => {
                   e.currentTarget.onerror = null;

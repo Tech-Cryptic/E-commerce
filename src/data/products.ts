@@ -82,8 +82,8 @@ const ELECTRONICS: Product[] = [
       { name: 'Titan Gray', hex: '#3A3A3C' },
     ],
     images: [
-      'https://images.unsplash.com/photo-1593642632823-8f785ba67e45?auto=format&fit=crop&q=80&w=800',
-      'https://images.unsplash.com/photo-1587202372775-e229f172b9d7?auto=format&fit=crop&q=80&w=800',
+      'https://storage-asset.msi.com/global/picture/product/product_16897537971a5bf13cb50e1e26b0c835af9ad4e311.webp',
+      'https://storage-asset.msi.com/global/picture/image/feature/nb/GE/Raider-GE78-HX-13V/kv-pd.png',
     ],
   },
   {
@@ -133,8 +133,7 @@ const ELECTRONICS: Product[] = [
       { name: 'Black', hex: '#1C1C1E' },
     ],
     images: [
-      'https://images.unsplash.com/photo-1589003077984-894e133dabab?auto=format&fit=crop&q=80&w=800',
-      'https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?auto=format&fit=crop&q=80&w=800',
+      '/images/apple-pdp/jbl-partybox-310.png',
     ],
   },
   {
@@ -209,8 +208,9 @@ const ELECTRONICS: Product[] = [
       { name: 'Eclipse Gray', hex: '#3A3A3C' },
     ],
     images: [
-      'https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?auto=format&fit=crop&q=80&w=800',
-      'https://images.unsplash.com/photo-1593642632823-8f785ba67e45?auto=format&fit=crop&q=80&w=800',
+      'https://dlcdnwebimgs.asus.com/gain/A182DF3B-87D5-4534-AF9C-05DDE005E007/w1000/h732',
+      'https://dlcdnwebimgs.asus.com/gain/9E8B3BDF-4BB7-45CC-B7BE-F38810969B9A/w1000/h732',
+      'https://dlcdnwebimgs.asus.com/gain/6CBF298F-87EA-4553-842C-82DCAE642E77/w1000/h732',
     ],
   },
   {
@@ -234,8 +234,7 @@ const ELECTRONICS: Product[] = [
       { name: 'White', hex: '#F5F5F5' },
     ],
     images: [
-      'https://images.unsplash.com/photo-1545454675-3531b543be5d?auto=format&fit=crop&q=80&w=800',
-      'https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?auto=format&fit=crop&q=80&w=800',
+      'https://www.harmankardon.com/dw/image/v2/BFND_PRD/on/demandware.static/-/Sites-masterCatalog_Harman/default/dw69e29a75/HK_AURA_STUDIO_4_BLACK_HERO_CLOUD_41834_x7.png?sw=535&sh=535',
     ],
   },
   {

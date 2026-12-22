@@ -26,52 +26,88 @@ const brands = [
   'EcoFlow', 'Anker', 'Baseus', 'Itel',
 ];
 
-// ─── Hero slides — full-bleed branded banners with real phone photography ────
-const heroSlides = [
+// ─── Hero slides — full-bleed responsive banners (desktop + mobile) ──────────
+interface HeroSlide {
+  headline: string;
+  sub: string;
+  ctaLabel: string;
+  ctaTo: string;
+  ctaSecLabel: string;
+  ctaSecTo: string;
+  bg: string;
+  accentColor: string;
+  glow: string;
+  theme: 'light' | 'dark';
+  layout: 'fullbleed' | 'split';
+  desktopImage: string;
+  mobileImage?: string;
+  phoneAlt: string;
+  blendMultiply?: boolean;
+}
+
+const heroSlides: HeroSlide[] = [
   {
-    badge: '🔥 Nigeria\'s #1 Tech Destination',
-    headline: 'Buy. Sell. Swap.',
-    sub: 'Premium gadgets. Unbeatable prices. Lagos to your door.',
-    ctaLabel: 'Shop Now',
-    ctaTo: '/products',
-    ctaSecLabel: 'Sell Your Device',
-    ctaSecTo: '/sell',
-    bg: 'linear-gradient(135deg, #060d1f 0%, #0f1f4a 45%, #1a3dc4 100%)',
+    headline: 'iPhone 18 Pro & Pro Max',
+    sub: 'A20 Pro chip. Variable aperture camera. Built for what\'s next.',
+    ctaLabel: 'Shop iPhone 18',
+    ctaTo: '/products?category=Phones&brand=Apple',
+    ctaSecLabel: 'Compare Models',
+    ctaSecTo: '/compare',
+    bg: '#f5f5f7',
+    accentColor: '#6b1e2f',
+    glow: 'radial-gradient(ellipse at 50% 45%, rgba(107,30,47,0.08) 0%, transparent 65%)',
+    theme: 'light',
+    layout: 'fullbleed',
+    desktopImage: '/images/hero/iphone-18-pro-desktop.jpg',
+    mobileImage: '/images/hero/iphone-18-pro-mobile.jpg',
+    phoneAlt: 'iPhone 18 Pro Burgundy',
+  },
+  {
+    headline: 'Meet iPhone Duo.',
+    sub: 'Apple\'s first foldable. 7.6″ inner display. Grade 5 titanium.',
+    ctaLabel: 'Explore iPhone Duo',
+    ctaTo: '/product/iphone-duo',
+    ctaSecLabel: 'Shop All Apple',
+    ctaSecTo: '/products?category=Phones&brand=Apple',
+    bg: '#f5f5f7',
     accentColor: '#1a3dc4',
-    glow: 'radial-gradient(ellipse at 70% 50%, rgba(26,61,196,0.45) 0%, transparent 65%)',
-    // iPhone 16 Pro Max — Black Titanium (from local icecat downloads)
-    phoneImage: '/images/iphones/iphone-16-pro-max/black/01.jpg',
-    phoneAlt: 'iPhone 16 Pro Max Black Titanium',
+    glow: 'radial-gradient(ellipse at 70% 50%, rgba(26,61,196,0.08) 0%, transparent 65%)',
+    theme: 'light',
+    layout: 'fullbleed',
+    desktopImage: '/images/hero/iphone-duo-desktop.jpg',
+    mobileImage: '/images/hero/iphone-duo-mobile.jpg',
+    phoneAlt: 'iPhone Duo Foldable',
   },
   {
-    badge: '💰 Best Trade-In Rates in Lagos',
-    headline: 'Your Old Device is Worth More Than You Think.',
-    sub: 'We evaluate, you get cash. Swift. Fair. Guaranteed.',
-    ctaLabel: 'Get a Valuation',
-    ctaTo: '/sell',
-    ctaSecLabel: 'Browse New Arrivals',
-    ctaSecTo: '/products',
-    bg: 'linear-gradient(135deg, #1a0d00 0%, #3d2000 50%, #7a4200 100%)',
+    headline: 'Galaxy S26 Series.',
+    sub: 'Next-gen Galaxy AI. Titanium precision. S Pen built in.',
+    ctaLabel: 'Shop Samsung',
+    ctaTo: '/products?category=Phones&brand=Samsung',
+    ctaSecLabel: 'Sell or Swap',
+    ctaSecTo: '/sell',
+    bg: 'linear-gradient(135deg, #060d1f 0%, #0f1f4a 50%, #1a3dc4 100%)',
     accentColor: '#f5a623',
-    glow: 'radial-gradient(ellipse at 70% 50%, rgba(245,166,35,0.35) 0%, transparent 65%)',
-    // Samsung Galaxy S25 Ultra via Samsung CDN
-    phoneImage: 'https://images.samsung.com/is/image/samsung/p6pim/uk/2501/gallery/uk-galaxy-s25-ultra-sm-s938bzkgeub-thumb-540218610?wid=800&hei=800&fmt=jpeg&qlt=90',
-    phoneAlt: 'Samsung Galaxy S25 Ultra',
+    glow: 'radial-gradient(ellipse at 72% 45%, rgba(99,149,255,0.38) 0%, transparent 60%)',
+    theme: 'dark',
+    layout: 'split',
+    desktopImage: '/images/hero/galaxy-s26-ultra.png',
+    phoneAlt: 'Samsung Galaxy S26 Ultra',
   },
   {
-    badge: '📱 Compare Before You Buy',
-    headline: 'Find Your Perfect Match.',
-    sub: 'Side-by-side specs. Storage variants. Price ranges. All in one place.',
-    ctaLabel: 'Compare Phones',
-    ctaTo: '/compare',
-    ctaSecLabel: 'Browse All',
-    ctaSecTo: '/products',
-    bg: 'linear-gradient(135deg, #0d0118 0%, #250d42 50%, #4c1d95 100%)',
-    accentColor: '#8b5cf6',
-    glow: 'radial-gradient(ellipse at 70% 50%, rgba(139,92,246,0.4) 0%, transparent 65%)',
-    // iPhone 15 Pro — Black Titanium (local icecat image)
-    phoneImage: '/images/iphones/iphone-15-pro/black/01.jpg',
-    phoneAlt: 'iPhone 15 Pro Black Titanium',
+    headline: 'JBL PartyBox 310.',
+    sub: '240W RMS power. Dynamic light show. 18 hours of pure sound.',
+    ctaLabel: 'Shop JBL Audio',
+    ctaTo: '/product/jbl-partybox-310',
+    ctaSecLabel: 'All Speakers',
+    ctaSecTo: '/products?category=Audio',
+    bg: 'linear-gradient(135deg, #f7f7f9 0%, #ffffff 55%, #fff0e5 100%)',
+    accentColor: '#f96900',
+    glow: 'radial-gradient(ellipse at 72% 50%, rgba(249,105,0,0.16) 0%, transparent 62%)',
+    theme: 'light',
+    layout: 'split',
+    desktopImage: '/images/apple-pdp/jbl-partybox-310.png',
+    phoneAlt: 'JBL PartyBox 310 Speaker',
+    blendMultiply: true,
   },
 ];
 
@@ -119,7 +155,7 @@ const feedBanners = [
     brand: 'Samsung',
     title: 'Galaxy S26 Ultra',
     sub: 'Intelligence. Redefined for 2026.',
-    image: 'https://images.samsung.com/is/image/samsung/p6pim/uk/2501/gallery/uk-galaxy-s25-ultra-sm-s938bzkgeub-thumb-540218610?wid=600&hei=400&fmt=jpeg&qlt=90',
+    image: '/images/hero/galaxy-s26-ultra.png',
     bg: '#1a2342',
     textColor: '#ffffff',
     to: '/products?category=Phones&brand=Samsung',
@@ -230,86 +266,118 @@ export default function Home() {
       />
 
       <main>
-        {/* ── HERO: Full-Bleed Gradient Banner with Phone Photography ────────── */}
-        <section className="relative w-full overflow-hidden" style={{ height: '92vh', minHeight: 540 }}>
+        {/* ── HERO: Responsive Full-Bleed & Split Showcase Carousel ─────────── */}
+        <section className="relative w-full overflow-hidden min-h-[560px] h-[82vh] max-h-[780px] md:h-[86vh]">
           <AnimatePresence mode="wait">
             <motion.div
               key={heroIndex}
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              transition={{ duration: 0.6, ease: 'easeInOut' }}
+              transition={{ duration: 0.55, ease: 'easeInOut' }}
               className="absolute inset-0"
               style={{ background: slide.bg }}
             >
               {/* Decorative radial glow */}
               <div className="absolute inset-0" style={{ background: slide.glow }} />
-              {/* Subtle grid texture overlay */}
-              <div className="absolute inset-0 opacity-[0.04]" style={{ backgroundImage: 'repeating-linear-gradient(0deg,#fff 0,#fff 1px,transparent 1px,transparent 60px),repeating-linear-gradient(90deg,#fff 0,#fff 1px,transparent 1px,transparent 60px)' }} />
-              {/* Bottom fade into page */}
-              <div className="absolute bottom-0 inset-x-0 h-40 bg-gradient-to-t from-background to-transparent" />
+
+              {/* Full-bleed desktop/mobile banner imagery */}
+              {slide.layout === 'fullbleed' && (
+                <picture className="absolute inset-0 w-full h-full">
+                  {slide.mobileImage && (
+                    <source media="(max-width: 767px)" srcSet={slide.mobileImage} />
+                  )}
+                  <img
+                    src={slide.desktopImage}
+                    alt={slide.phoneAlt}
+                    className="w-full h-full object-contain object-top md:object-center pt-4 pb-44 md:pt-0 md:pb-24"
+                  />
+                </picture>
+              )}
+
+              {/* Bottom fade for clean contrast behind copy */}
+              <div
+                className="absolute bottom-0 inset-x-0 h-56 md:h-44 pointer-events-none"
+                style={{
+                  background: slide.theme === 'light'
+                    ? 'linear-gradient(to top, rgba(245,245,247,0.96) 35%, rgba(245,245,247,0) 100%)'
+                    : 'linear-gradient(to top, rgba(6,13,31,0.75) 20%, rgba(6,13,31,0) 100%)',
+                }}
+              />
             </motion.div>
           </AnimatePresence>
 
-          {/* Phone image — right side, large and dramatic */}
+          {/* Split-layout product cutout — visible on BOTH mobile & desktop */}
           <AnimatePresence mode="wait">
-            {slide.phoneImage && (
+            {slide.layout === 'split' && (
               <motion.div
-                key={`phone-${heroIndex}`}
-                initial={{ opacity: 0, x: 60, scale: 0.95 }}
+                key={`split-${heroIndex}`}
+                initial={{ opacity: 0, x: 40, scale: 0.96 }}
                 animate={{ opacity: 1, x: 0, scale: 1 }}
-                exit={{ opacity: 0, x: 40, scale: 0.95 }}
-                transition={{ duration: 0.7, delay: 0.15, ease: 'easeOut' }}
-                className="absolute right-0 bottom-0 z-10 hidden md:flex items-end justify-center"
-                style={{ width: '42%', height: '90%', pointerEvents: 'none' }}
+                exit={{ opacity: 0, x: 24, scale: 0.96 }}
+                transition={{ duration: 0.65, delay: 0.1, ease: 'easeOut' }}
+                className="absolute inset-x-0 top-6 h-[48%] md:inset-x-auto md:left-auto md:right-[4%] md:top-1/2 md:-translate-y-1/2 md:w-[46%] md:h-[80%] z-10 flex items-center justify-center pointer-events-none px-6"
               >
                 <img
-                  src={slide.phoneImage}
+                  src={slide.desktopImage}
                   alt={slide.phoneAlt}
-                  className="h-full w-auto object-contain object-bottom drop-shadow-2xl"
-                  style={{ filter: 'drop-shadow(0 32px 64px rgba(0,0,0,0.7))' }}
-                  onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; }}
+                  className={`max-h-full max-w-full w-auto object-contain ${
+                    slide.blendMultiply ? 'mix-blend-multiply' : ''
+                  }`}
+                  style={{
+                    filter: slide.theme === 'dark'
+                      ? 'drop-shadow(0 28px 54px rgba(0,0,0,0.55))'
+                      : 'drop-shadow(0 24px 40px rgba(0,0,0,0.12))',
+                  }}
                 />
               </motion.div>
             )}
           </AnimatePresence>
 
-          {/* Text overlay — bottom-left anchored */}
+          {/* Text overlay — bottom-left anchored, adapts contrast to light/dark slide */}
           <AnimatePresence mode="wait">
             <motion.div
               key={`text-${heroIndex}`}
-              initial={{ opacity: 0, y: 24 }}
+              initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -16 }}
-              transition={{ duration: 0.55, delay: 0.1 }}
-              className="absolute inset-0 flex items-end pb-20 z-10"
+              exit={{ opacity: 0, y: -14 }}
+              transition={{ duration: 0.5, delay: 0.08 }}
+              className="absolute inset-0 flex items-end pb-14 md:pb-20 z-20 pointer-events-none"
             >
-              <div className="max-w-7xl mx-auto px-6 md:px-12 w-full">
-                <div className="max-w-2xl md:max-w-xl lg:max-w-2xl">
-                  {/* Main headline */}
-                  <h1 className="text-4xl sm:text-5xl md:text-7xl font-black text-white leading-[1.05] mb-4 tracking-tight"
-                    style={{ textShadow: '0 2px 24px rgba(0,0,0,0.5)' }}>
+              <div className="max-w-7xl mx-auto px-6 md:px-14 w-full">
+                <div className="max-w-xl pointer-events-auto">
+                  <h1
+                    className={`text-3xl sm:text-5xl md:text-6xl font-black leading-[1.06] mb-3 tracking-tight ${
+                      slide.theme === 'light' ? 'text-[#111111]' : 'text-white'
+                    }`}
+                    style={slide.theme === 'dark' ? { textShadow: '0 2px 24px rgba(0,0,0,0.45)' } : undefined}
+                  >
                     {slide.headline}
                   </h1>
 
-                  {/* Sub-copy */}
-                  <p className="text-base sm:text-lg md:text-xl text-white/75 mb-8 leading-relaxed max-w-lg"
-                    style={{ textShadow: '0 1px 8px rgba(0,0,0,0.6)' }}>
+                  <p
+                    className={`text-sm sm:text-base md:text-lg mb-6 leading-relaxed max-w-md ${
+                      slide.theme === 'light' ? 'text-gray-600' : 'text-white/80'
+                    }`}
+                  >
                     {slide.sub}
                   </p>
 
-                  {/* CTAs */}
                   <div className="flex flex-wrap gap-3">
                     <Link
                       to={slide.ctaTo}
-                      className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full font-bold text-white text-sm transition-all hover:scale-105 hover:opacity-90 shadow-2xl"
+                      className="inline-flex items-center gap-2 px-6 py-3 rounded-full font-bold text-white text-sm transition-all hover:scale-105 hover:opacity-90 shadow-lg"
                       style={{ background: slide.accentColor }}
                     >
-                      {slide.ctaLabel} <ArrowRight size={17} />
+                      {slide.ctaLabel} <ArrowRight size={16} />
                     </Link>
                     <Link
                       to={slide.ctaSecTo}
-                      className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full font-bold text-white text-sm bg-white/10 border border-white/25 backdrop-blur-sm hover:bg-white/20 transition-all"
+                      className={`inline-flex items-center gap-2 px-6 py-3 rounded-full font-bold text-sm transition-all ${
+                        slide.theme === 'light'
+                          ? 'text-[#111111] bg-black/5 border border-black/15 hover:bg-black/10'
+                          : 'text-white bg-white/10 border border-white/25 backdrop-blur-sm hover:bg-white/20'
+                      }`}
                     >
                       {slide.ctaSecLabel}
                     </Link>
@@ -320,13 +388,16 @@ export default function Home() {
           </AnimatePresence>
 
           {/* Slide indicators — bottom centre */}
-          <div className="absolute bottom-7 left-1/2 -translate-x-1/2 flex gap-2 z-20">
-            {heroSlides.map((_, i) => (
+          <div className="absolute bottom-5 left-1/2 -translate-x-1/2 flex gap-2 z-30">
+            {heroSlides.map((s, i) => (
               <button
                 key={i}
+                aria-label={`Go to slide ${i + 1}: ${s.headline}`}
                 onClick={() => { setHeroIndex(i); resetHeroTimer(); }}
-                className={`rounded-full transition-all duration-400 ${
-                  i === heroIndex ? 'w-9 h-[3px] bg-white' : 'w-[3px] h-[3px] bg-white/40 hover:bg-white/70'
+                className={`rounded-full transition-all duration-300 ${
+                  i === heroIndex
+                    ? slide.theme === 'light' ? 'w-9 h-[4px] bg-black' : 'w-9 h-[4px] bg-white'
+                    : slide.theme === 'light' ? 'w-2 h-[4px] bg-black/25 hover:bg-black/50' : 'w-2 h-[4px] bg-white/40 hover:bg-white/70'
                 }`}
               />
             ))}
@@ -334,16 +405,26 @@ export default function Home() {
 
           {/* Arrow navigation */}
           <button
+            aria-label="Previous slide"
             onClick={() => { prevHero(); resetHeroTimer(); }}
-            className="absolute left-4 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-black/30 border border-white/20 flex items-center justify-center hover:bg-black/50 transition-all text-white backdrop-blur-sm"
+            className={`absolute left-3 md:left-5 top-1/2 -translate-y-1/2 z-30 w-10 h-10 md:w-11 md:h-11 rounded-full flex items-center justify-center transition-all backdrop-blur-sm ${
+              slide.theme === 'light'
+                ? 'bg-white/80 border border-black/10 text-[#111111] hover:bg-white shadow-sm'
+                : 'bg-black/30 border border-white/20 text-white hover:bg-black/50'
+            }`}
           >
-            <ChevronLeft size={22} />
+            <ChevronLeft size={20} />
           </button>
           <button
+            aria-label="Next slide"
             onClick={() => { nextHero(); resetHeroTimer(); }}
-            className="absolute right-4 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-black/30 border border-white/20 flex items-center justify-center hover:bg-black/50 transition-all text-white backdrop-blur-sm"
+            className={`absolute right-3 md:right-5 top-1/2 -translate-y-1/2 z-30 w-10 h-10 md:w-11 md:h-11 rounded-full flex items-center justify-center transition-all backdrop-blur-sm ${
+              slide.theme === 'light'
+                ? 'bg-white/80 border border-black/10 text-[#111111] hover:bg-white shadow-sm'
+                : 'bg-black/30 border border-white/20 text-white hover:bg-black/50'
+            }`}
           >
-            <ChevronRight size={22} />
+            <ChevronRight size={20} />
           </button>
         </section>
 

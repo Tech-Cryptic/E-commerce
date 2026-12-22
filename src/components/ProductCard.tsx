@@ -87,7 +87,7 @@ const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
       {/* ── Product Image Area ─────────────────────────────────────── */}
       <Link to={`/product/${id}`} className="block relative bg-[#f8f8f8]" style={{ aspectRatio: '1 / 1' }}>
         <img
-          src={images[0]}
+          src={images[0] || "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200' fill='none'><rect width='200' height='200' rx='24' fill='%23f1f5f9'/><rect x='60' y='28' width='80' height='144' rx='18' stroke='%2394a3b8' stroke-width='4' fill='%23ffffff'/><circle cx='100' cy='154' r='4' fill='%2364748b'/><rect x='86' y='40' width='28' height='4' rx='2' fill='%2394a3b8'/></svg>"}
           alt={name}
           onError={(e) => {
             e.currentTarget.onerror = null;

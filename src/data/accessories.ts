@@ -9,132 +9,44 @@ const GSM = (slug: string) => `https://fdn2.gsmarena.com/vv/bigpic/${slug}.jpg`;
 const SAMSUNG_ACC = (path: string) =>
   `https://images.samsung.com/is/image/samsung/p6pim/${path}?wid=800&hei=800&fmt=jpeg&qlt=90`;
 
-const SAMSUNG_TAB = (path: string) =>
-  `https://images.samsung.com/is/image/samsung/p6pim/${path}?wid=800&hei=800&fmt=jpeg&qlt=90`;
-
-const JBL = (slug: string) =>
-  `https://www.jbl.com/dw/image/v2/BFND_PRD/on/demandware.static/-/Sites-masterCatalog_Harman/default/${slug}?sw=800&sh=800`;
-
-const HK = (slug: string) =>
-  `https://www.harmankardon.com/dw/image/v2/BFND_PRD/on/demandware.static/-/Sites-masterCatalog_Harman/default/${slug}?sw=800&sh=800`;
-
-const ASUS_CDN = (uuid: string) =>
-  `https://dlcdnwebimgs.asus.com/gain/${uuid}/w800/h600`;
-
-const MSI_CDN = (slug: string) =>
-  `https://storage-asset.msi.com/global/picture/${slug}`;
-
-const SAMSUNG_WATCH = (path: string) =>
-  `https://images.samsung.com/is/image/samsung/p6pim/${path}?wid=800&hei=800&fmt=jpeg&qlt=90`;
-
 const IMG = {
-  // Apple Tablets
-  ipad:         APPLE('ipad-11th-select-wifi-blue-202503'),
+  // Apple Tablets (verified local Apple PDP render)
+  ipad:         '/images/apple-pdp/ipad-11-blue.webp',
   ipad2:        APPLE('ipad-11th-select-wifi-yellow-202503'),
 
-  // Apple Watches — Apple Store CDN
-  awatch_ultra3: APPLE('apple-watch-ultra-3-finish-select-202509-49mm-black'),
-  awatch_ultra3_2: APPLE('apple-watch-ultra-3-finish-select-202509-49mm-natural'),
-  awatch_ultra2: APPLE('apple-watch-ultra-2-finish-select-202409-49mm-natural'),
-  awatch_ultra2_2: APPLE('apple-watch-ultra-2-finish-select-202409-49mm-black'),
-  awatch_s11_46: APPLE('watch-case-46-aluminum-midnight-nc-s11_FV4_GEO_US'),
-  awatch_s11_46_2: APPLE('watch-case-46-aluminum-starlight-nc-s11_FV4_GEO_US'),
-  awatch_s11_42: APPLE('watch-case-42-aluminum-midnight-nc-s11_FV4_GEO_US'),
-  awatch_s11_42_2: APPLE('watch-case-42-aluminum-starlight-nc-s11_FV4_GEO_US'),
+  // Apple Watches — verified local Apple PDP renders where available
+  awatch_ultra3: '/images/apple-pdp/watch-ultra-3.jpg',
+  awatch_ultra2: '/images/apple-pdp/watch-ultra-2.png',
+  awatch_s11_46: '/images/apple-pdp/watch-s11.jpg',
+  awatch_s11_42: '/images/apple-pdp/watch-s11.jpg',
   awatch_s10_46: APPLE('watch-case-46-aluminum-black-nc-s10_FV4'),
-  awatch_s10_46_2: APPLE('watch-case-46-aluminum-rosegold-nc-s10_FV4'),
   awatch_s10_42: APPLE('watch-case-42-aluminum-black-nc-s10_FV4'),
-  awatch_s10_42_2: APPLE('watch-case-42-aluminum-rosegold-nc-s10_FV4'),
-  awatch:        APPLE('apple-watch-ultra-3-finish-select-202509-49mm-black'),
-  awatch2:       APPLE('apple-watch-ultra-2-finish-select-202409-49mm-natural'),
 
-  // Apple AirPods — Apple Store CDN
-  airpods_pro3:  APPLE('airpods-pro-3rd-gen-select-202509'),
-  airpods_pro3_2: APPLE('airpods-pro-3rd-gen-select-202509-case'),
-  airpods_max2:  APPLE('airpods-max-select-202409-midnight'),
-  airpods_max2_2: APPLE('airpods-max-select-202409-blue'),
+  // Apple AirPods — verified local Apple PDP renders where available
+  airpods_pro3:  '/images/apple-pdp/airpods-pro-3.jpg',
+  airpods_max2:  '/images/apple-pdp/airpods-max-2.png',
   airpods_pro2:  APPLE('airpods-pro-2nd-gen-select-202309'),
-  airpods_4_anc: APPLE('airpods-4-select-202409-anc'),
-  airpods_4:     APPLE('airpods-4-select-202409'),
-  airpods:       APPLE('airpods-4-select-202409'),
+  airpods_4_anc: '/images/apple-pdp/airpods-4.png',
+  airpods_4:     '/images/apple-pdp/airpods-4.png',
 
-  // Samsung Watches — Samsung IS CDN (official, no hotlink block)
-  ss_watch_ultra_25: SAMSUNG_WATCH('africa_en/f2507/gallery/africa-en-galaxy-watch-ultra-2025-l705-sm-l705fzb1xfa-547702940'),
-  ss_watch_ultra_25_2: SAMSUNG_WATCH('global/global-wearable-Galaxy_Watch_Ultra_2025_Product_Group_Image_1600x864_PC-550002013'),
-  ss_watch8_classic: SAMSUNG_WATCH('uk/2407/gallery/uk-galaxy-watch7-classic-sm-l705fzkaeub-thumb-531220897'),
-  ss_watch8_44:  SAMSUNG_WATCH('uk/2407/gallery/uk-galaxy-watch7-sm-l305fzaaeub-thumb-531220897'),
-  ss_watch8_40:  SAMSUNG_WATCH('uk/2407/gallery/uk-galaxy-watch7-sm-l300fzaaeub-thumb-531220897'),
-  ss_watch7_44:  SAMSUNG_WATCH('uk/2407/gallery/uk-galaxy-watch7-sm-l305fzaaeub-thumb-531220897'),
-  ss_watch7_40:  SAMSUNG_WATCH('uk/2407/gallery/uk-galaxy-watch7-sm-l300fzaaeub-thumb-531220897'),
-  ss_watch7_fe:  SAMSUNG_WATCH('uk/2407/gallery/uk-galaxy-watch7-sm-l305fzaaeub-thumb-531220897'),
-  ss_watch6_cl:  SAMSUNG_WATCH('uk/2309/gallery/uk-galaxy-watch6-classic-sm-r960nzkabtu-thumb-537672958'),
-  ss_watch5_pro: SAMSUNG_WATCH('uk/2208/gallery/uk-galaxy-watch5-pro-sm-r925fztabtu-thumb-533207812'),
-  // legacy fallback
-  ss_watch:      SAMSUNG_ACC('uk/2407/gallery/uk-galaxy-watch7-sm-l305fzaaeub-thumb-531220897'),
+  // Samsung Watches — Samsung IS CDN
+  // Confirmed exact URLs for Watch Ultra 2025 & Watch 7
+  ss_watch_ultra_25:   'https://images.samsung.com/is/image/samsung/p6pim/africa_en/f2507/gallery/africa-en-galaxy-watch-ultra-2025-l705-sm-l705fzb1xfa-547702940?$1164_776_PNG$',
+  ss_watch_ultra_25_2: 'https://images.samsung.com/is/image/samsung/assets/in/galaxy-watch-ultra/2507_feature/galaxy-watch-ultra-2025-kv-pc.jpg?imbypass=true',
+  ss_watch:            SAMSUNG_ACC('uk/2407/gallery/uk-galaxy-watch7-sm-l305fzaaeub-thumb-531220897'),
 
-  // Samsung Buds — Samsung IS CDN
-  ss_buds4_pro:  SAMSUNG_ACC('uk/2409/gallery/uk-galaxy-buds4-pro-sm-r630nzaabtu-thumb-540218610'),
-  ss_buds3_pro:  SAMSUNG_ACC('uk/2407/gallery/uk-galaxy-buds3-pro-sm-r630nzaabtu-thumb-531220897'),
-  ss_buds3:      SAMSUNG_ACC('uk/2407/gallery/uk-galaxy-buds3-sm-r170nzwabtu-thumb-531220897'),
-  ss_buds2_pro:  SAMSUNG_ACC('uk/2208/gallery/uk-galaxy-buds2-pro-sm-r510nzaabtu-thumb-533207812'),
-  ss_buds2:      SAMSUNG_ACC('uk/2107/gallery/uk-galaxy-buds2-sm-r177nzaabtu-thumb-531219878'),
-  ss_buds_core:  SAMSUNG_ACC('uk/2409/gallery/uk-galaxy-buds4-pro-sm-r630nzaabtu-thumb-540218610'),
+  // Samsung Buds — Samsung IS CDN (Galaxy Buds 3 Pro render)
   ss_buds:       SAMSUNG_ACC('uk/2407/gallery/uk-galaxy-buds3-pro-sm-r630nzaabtu-thumb-531220897'),
 
-  // Google Pixel Watch — Unsplash real photography (Google CDN requires auth)
-  gp_watch4_45:  UNS('1574944985070-8f3ebacd55a2'),
-  gp_watch3_45:  UNS('1598327105666-5b89351aff97'),
-  gp_watch2:     UNS('1610945265064-0e34e5519bbf'),
-  gp_watch:      UNS('1598327105666-5b89351aff97'),
-
-  // Google Pixel Buds
-  gp_buds_pro2:  UNS('1588423771073-b8903fead85b'),
-
-  // Samsung Tablets — Samsung IS CDN
-  ss_tab_s11_ultra: SAMSUNG_TAB('uk/2501/gallery/uk-galaxy-tab-s11-ultra-sm-x926bzadxeu-thumb-540218610'),
-  ss_tab_s11:    SAMSUNG_TAB('uk/2501/gallery/uk-galaxy-tab-s11-sm-x726bzadxeu-thumb-540218610'),
-  ss_tab_s10_ultra: SAMSUNG_TAB('uk/2409/gallery/uk-galaxy-tab-s10-ultra-sm-x926bzadeub-thumb-540218610'),
-  ss_tab_s10_plus: SAMSUNG_TAB('uk/2409/gallery/uk-galaxy-tab-s10-plus-sm-x826bzkdeub-thumb-540218610'),
-  ss_tab_s10_fe: SAMSUNG_TAB('uk/2410/gallery/uk-galaxy-tab-s10-fe-sm-x520nzkaeub-thumb-540218610'),
-  ss_tab_s9_fe:  SAMSUNG_TAB('uk/2309/gallery/uk-galaxy-tab-s9-fe-sm-x510nzaabtu-thumb-537672958'),
-  ss_tab_s9:     SAMSUNG_TAB('uk/2309/gallery/uk-galaxy-tab-s9-sm-x710nzaabtu-thumb-537672958'),
-  ss_tab_s6:     GSM('samsung-galaxy-tab-s6-lite-2024'),
-  ss_tab_a9p:    SAMSUNG_TAB('uk/2309/gallery/uk-galaxy-tab-a9-plus-sm-x210nzaabtu-thumb-537672958'),
-  ss_tab:        GSM('samsung-galaxy-tab-s10-fe'),     // legacy fallback
-
-  // Laptops — official manufacturer CDN
-  macbook_m3:    'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/mbp16-spacblk-select-202310?wid=800&hei=800&fmt=jpeg&qlt=95',
-  macbook_m3_2:  'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/mbp16-silver-select-202310?wid=800&hei=800&fmt=jpeg&qlt=95',
-  msi_raider:    MSI_CDN('product/product_16897537971a5bf13cb50e1e26b0c835af9ad4e311.webp'),
-  msi_raider_2:  MSI_CDN('image/feature/nb/GE/Raider-GE78-HX-13V/kv-pd.png'),
-  asus_zephyrus: ASUS_CDN('A182DF3B-87D5-4534-AF9C-05DDE005E007'),
-  asus_zephyrus_2: ASUS_CDN('9E8B3BDF-4BB7-45CC-B7BE-F38810969B9A'),
-
-  // Speakers — official brand CDN
-  jbl_party310:  JBL('dw0dee4a44/JBL_PartyBox_310_Hero_0176_x3.png'),
-  jbl_party310_2: JBL('dw0dee4a44/JBL_PartyBox_310_Hero_0176_x3.png'),
-  hk_aura4:      HK('dw69e29a75/HK_AURA_STUDIO_4_BLACK_HERO_CLOUD_41834_x7.png'),
-  hk_aura4_2:    HK('dw69e29a75/HK_AURA_STUDIO_4_BLACK_HERO_CLOUD_41834_x7.png'),
-
-  // Headphones — Sony CDN not available without auth; use Unsplash pro photo
-  sony_wh1000xm5:   UNS('1505740420928-5e560c06d30e'),
-  sony_wh1000xm5_2: UNS('1585386959984-a4155224a1ad'),
-
-  // Monitors
-  alienware_34:  UNS('1527443224154-c4a3942d3acf'),
-  samsung_g9:    UNS('1551645120-d70bfe84c826'),
-
-  // Gaming
-  ps5:           UNS('1606813907291-d86efa9b94db'),
-  ps5_2:         UNS('1607853202273-232359c9d6c4'),
-  lenovo_go:     UNS('1612287230202-1ff1d85d1bdf'),
-  lenovo_go_2:   UNS('1607853202273-232359c9d6c4'),
+  // Samsung Tablets — Samsung IS CDN / GSMArena proxy
+  ss_tab_s10_ultra: 'https://images.samsung.com/is/image/samsung/p6pim/africa_en/sm-x926bzadafa/gallery/africa-en-galaxy-tab-s10-ultra-sm-x920-sm-x926bzadafa-543688846?$1164_776_PNG$',
+  ss_tab:           GSM('samsung-galaxy-tab-s10-fe'),
 
   // Apple Accessories
   pencil:        APPLE('apple-pencil-pro-select-202405'),
   magic_kb:      APPLE('magic-keyboard-select-202401-space-gray'),
 
-  // Power products
+  // Power products (generic Unsplash placeholders — exact product photos still needed)
   itel_power:    UNS('1609091839358-9b0e6c2e1d26'),
   ecoflow:       UNS('1609166222665-b8b5c0823d1a'),
   anker:         UNS('1609092524229-7e8a25c9d1a2'),
@@ -198,7 +110,7 @@ export const ACCESSORY_PRODUCTS: Product[] = [
     colors: [
       { name: 'Black', hex: '#1C1C1E' },
     ],
-    images: [IMG.awatch_ultra3, IMG.awatch],
+    images: [IMG.awatch_ultra3],
   },
 
   {
@@ -223,7 +135,7 @@ export const ACCESSORY_PRODUCTS: Product[] = [
       { name: 'Natural', hex: '#8C8A8E' },
       { name: 'White',   hex: '#EDEAE4' },
     ],
-    images: [IMG.awatch_ultra2, IMG.awatch],
+    images: [IMG.awatch_ultra2],
   },
 
   {
@@ -249,7 +161,7 @@ export const ACCESSORY_PRODUCTS: Product[] = [
       { name: 'Pink',      hex: '#F4A7C0' },
       { name: 'Blue',      hex: '#6B97C2' },
     ],
-    images: [IMG.awatch_s11_46, IMG.awatch],
+    images: [IMG.awatch_s11_46],
   },
 
   {
@@ -275,7 +187,7 @@ export const ACCESSORY_PRODUCTS: Product[] = [
       { name: 'Pink',      hex: '#F4A7C0' },
       { name: 'Blue',      hex: '#6B97C2' },
     ],
-    images: [IMG.awatch_s11_42, IMG.awatch],
+    images: [IMG.awatch_s11_42],
   },
 
   {
@@ -300,7 +212,7 @@ export const ACCESSORY_PRODUCTS: Product[] = [
       { name: 'Silver',       hex: '#C8C8CC' },
       { name: 'Jet Black',    hex: '#0A0A0A' },
     ],
-    images: [IMG.awatch_s10_46, IMG.awatch],
+    images: [IMG.awatch_s10_46],
   },
 
   {
@@ -324,7 +236,7 @@ export const ACCESSORY_PRODUCTS: Product[] = [
       { name: 'Rose Gold', hex: '#E8B0A0' },
       { name: 'Silver',    hex: '#C8C8CC' },
     ],
-    images: [IMG.awatch_s10_42, IMG.awatch],
+    images: [IMG.awatch_s10_42],
   },
 
   {
@@ -345,7 +257,7 @@ export const ACCESSORY_PRODUCTS: Product[] = [
       { storage: 'One Size', price: 300000 },
     ],
     colors: [{ name: 'White', hex: '#FAFAF8' }],
-    images: [IMG.airpods_pro3, IMG.airpods],
+    images: [IMG.airpods_pro3],
   },
 
   {
@@ -372,7 +284,7 @@ export const ACCESSORY_PRODUCTS: Product[] = [
       { name: 'Starlight',  hex: '#F5EFE2' },
       { name: 'Orange',     hex: '#E87040' },
     ],
-    images: [IMG.airpods_max2, IMG.airpods],
+    images: [IMG.airpods_max2],
   },
 
   {
@@ -393,7 +305,7 @@ export const ACCESSORY_PRODUCTS: Product[] = [
       { storage: 'One Size', price: 260000 },
     ],
     colors: [{ name: 'White', hex: '#FAFAF8' }],
-    images: [IMG.airpods_pro2, IMG.airpods],
+    images: [IMG.airpods_pro2],
   },
 
   {
@@ -413,7 +325,7 @@ export const ACCESSORY_PRODUCTS: Product[] = [
       { storage: 'One Size', price: 250000 },
     ],
     colors: [{ name: 'White', hex: '#FAFAF8' }],
-    images: [IMG.airpods_4_anc, IMG.airpods],
+    images: [IMG.airpods_4_anc],
   },
 
   {
@@ -433,7 +345,7 @@ export const ACCESSORY_PRODUCTS: Product[] = [
       { storage: 'One Size', price: 170000 },
     ],
     colors: [{ name: 'White', hex: '#FAFAF8' }],
-    images: [IMG.airpods_4, IMG.airpods],
+    images: [IMG.airpods_4],
   },
 
   {
@@ -452,7 +364,7 @@ export const ACCESSORY_PRODUCTS: Product[] = [
       { storage: 'One Size', price: 160000 },
     ],
     colors: [{ name: 'White', hex: '#FAFAF8' }],
-    images: [IMG.pencil, IMG.magic_kb],
+    images: [IMG.pencil],
   },
 
   {
@@ -471,7 +383,7 @@ export const ACCESSORY_PRODUCTS: Product[] = [
       { storage: 'One Size', price: 120000 },
     ],
     colors: [{ name: 'White', hex: '#FAFAF8' }],
-    images: [IMG.pencil, IMG.magic_kb],
+    images: [IMG.pencil],
   },
 
   {
@@ -493,7 +405,7 @@ export const ACCESSORY_PRODUCTS: Product[] = [
       { name: 'White', hex: '#FAFAF8' },
       { name: 'Black', hex: '#1C1C1E' },
     ],
-    images: [IMG.magic_kb, IMG.pencil],
+    images: [IMG.magic_kb],
   },
 
   {
@@ -515,7 +427,7 @@ export const ACCESSORY_PRODUCTS: Product[] = [
       { name: 'Black', hex: '#1C1C1E' },
       { name: 'White', hex: '#FAFAF8' },
     ],
-    images: [IMG.magic_kb, IMG.pencil],
+    images: [IMG.magic_kb],
   },
 
   {
@@ -537,7 +449,7 @@ export const ACCESSORY_PRODUCTS: Product[] = [
       { name: 'White', hex: '#FAFAF8' },
       { name: 'Black', hex: '#1C1C1E' },
     ],
-    images: [IMG.magic_kb, IMG.pencil],
+    images: [IMG.magic_kb],
   },
 
   {
@@ -560,7 +472,7 @@ export const ACCESSORY_PRODUCTS: Product[] = [
       { name: 'White / Silver', hex: '#FAFAF8' },
       { name: 'Black / Space Gray', hex: '#1C1C1E' },
     ],
-    images: [IMG.magic_kb, IMG.pencil],
+    images: [],
   },
 
   // ════════════════════════════════════════════════
@@ -590,7 +502,7 @@ export const ACCESSORY_PRODUCTS: Product[] = [
       { name: 'Graphite', hex: '#3A3A3C' },
       { name: 'Beige',    hex: '#E8D8C0' },
     ],
-    images: [IMG.ss_tab, IMG.ipad2],
+    images: [IMG.ss_tab],
   },
 
   {
@@ -615,7 +527,7 @@ export const ACCESSORY_PRODUCTS: Product[] = [
       { name: 'Gray',  hex: '#8C8C8E' },
       { name: 'Beige', hex: '#E8D8C0' },
     ],
-    images: [IMG.ss_tab, IMG.ipad2],
+    images: [IMG.ss_tab],
   },
 
   {
@@ -641,7 +553,7 @@ export const ACCESSORY_PRODUCTS: Product[] = [
       { name: 'Graphite', hex: '#3A3A3C' },
       { name: 'Beige',    hex: '#E8D8C0' },
     ],
-    images: [IMG.ss_tab, IMG.ipad2],
+    images: [IMG.ss_tab_s10_ultra],
   },
 
   {
@@ -666,7 +578,7 @@ export const ACCESSORY_PRODUCTS: Product[] = [
       { name: 'Graphite', hex: '#3A3A3C' },
       { name: 'Platinum', hex: '#C8C8CC' },
     ],
-    images: [IMG.ss_tab, IMG.ipad2],
+    images: [IMG.ss_tab],
   },
 
   {
@@ -690,7 +602,7 @@ export const ACCESSORY_PRODUCTS: Product[] = [
       { name: 'Gray',  hex: '#8C8C8E' },
       { name: 'Green', hex: '#4A7C59' },
     ],
-    images: [IMG.ss_tab, IMG.ipad2],
+    images: [IMG.ss_tab],
   },
 
   {
@@ -714,7 +626,7 @@ export const ACCESSORY_PRODUCTS: Product[] = [
       { name: 'Blue',  hex: '#4169B0' },
       { name: 'Green', hex: '#4A7C59' },
     ],
-    images: [IMG.ss_tab, IMG.ipad2],
+    images: [IMG.ss_tab],
   },
 
   {
@@ -739,7 +651,7 @@ export const ACCESSORY_PRODUCTS: Product[] = [
       { name: 'Mint',   hex: '#A8D8C8' },
       { name: 'Purple', hex: '#6A4A8A' },
     ],
-    images: [IMG.ss_tab, IMG.ipad2],
+    images: [IMG.ss_tab],
   },
 
   {
@@ -766,7 +678,7 @@ export const ACCESSORY_PRODUCTS: Product[] = [
       { name: 'Violet', hex: '#6A4A8A' },
       { name: 'White',  hex: '#F5F5F5' },
     ],
-    images: [IMG.ss_tab, IMG.ipad2],
+    images: [IMG.ss_tab],
   },
 
   {
@@ -791,7 +703,7 @@ export const ACCESSORY_PRODUCTS: Product[] = [
       { name: 'Graphite', hex: '#3A3A3C' },
       { name: 'Beige',    hex: '#E8D8C0' },
     ],
-    images: [IMG.ss_tab, IMG.ipad2],
+    images: [IMG.ss_tab],
   },
 
   {
@@ -817,7 +729,7 @@ export const ACCESSORY_PRODUCTS: Product[] = [
       { name: 'Chiffon Pink', hex: '#F4B8C0' },
       { name: 'Mint',        hex: '#A8D8C8' },
     ],
-    images: [IMG.ss_tab, IMG.ipad2],
+    images: [IMG.ss_tab],
   },
 
   {
@@ -842,7 +754,7 @@ export const ACCESSORY_PRODUCTS: Product[] = [
       { name: 'Silver',   hex: '#C8C8CC' },
       { name: 'Navy',     hex: '#1A2240' },
     ],
-    images: [IMG.ss_tab, IMG.ipad2],
+    images: [IMG.ss_tab],
   },
 
   {
@@ -865,7 +777,7 @@ export const ACCESSORY_PRODUCTS: Product[] = [
       { name: 'Gray', hex: '#8C8C8E' },
       { name: 'Navy', hex: '#1A2240' },
     ],
-    images: [IMG.ss_tab, IMG.ipad2],
+    images: [IMG.ss_tab],
   },
 
   {
@@ -888,7 +800,7 @@ export const ACCESSORY_PRODUCTS: Product[] = [
       { name: 'Gray', hex: '#8C8C8E' },
       { name: 'Navy', hex: '#1A2240' },
     ],
-    images: [IMG.ss_tab, IMG.ipad2],
+    images: [IMG.ss_tab],
   },
 
   // ════════════════════════════════════════════════
@@ -917,7 +829,7 @@ export const ACCESSORY_PRODUCTS: Product[] = [
       { name: 'Gray Titanium',      hex: '#8C8A8E' },
       { name: 'Titanium Black',     hex: '#1C1C1E' },
     ],
-    images: [IMG.ss_watch, IMG.awatch2],
+    images: [IMG.ss_watch_ultra_25, IMG.ss_watch_ultra_25_2],
   },
 
   {
@@ -940,7 +852,7 @@ export const ACCESSORY_PRODUCTS: Product[] = [
       { name: 'Black', hex: '#1C1C1E' },
       { name: 'Silver', hex: '#C8C8CC' },
     ],
-    images: [IMG.ss_watch, IMG.awatch2],
+    images: [IMG.ss_watch],
   },
 
   {
@@ -964,7 +876,7 @@ export const ACCESSORY_PRODUCTS: Product[] = [
       { name: 'Navy',     hex: '#1A2240' },
       { name: 'Silver',   hex: '#C8C8CC' },
     ],
-    images: [IMG.ss_watch, IMG.awatch2],
+    images: [IMG.ss_watch],
   },
 
   {
@@ -987,7 +899,7 @@ export const ACCESSORY_PRODUCTS: Product[] = [
       { name: 'Pink Gold', hex: '#E8C0A0' },
       { name: 'Graphite', hex: '#3A3A3C' },
     ],
-    images: [IMG.ss_watch, IMG.awatch2],
+    images: [IMG.ss_watch],
   },
 
   {
@@ -1009,7 +921,7 @@ export const ACCESSORY_PRODUCTS: Product[] = [
       { name: 'Green', hex: '#4A7C59' },
       { name: 'Silver', hex: '#C8C8CC' },
     ],
-    images: [IMG.ss_watch, IMG.awatch2],
+    images: [IMG.ss_watch],
   },
 
   {
@@ -1031,7 +943,7 @@ export const ACCESSORY_PRODUCTS: Product[] = [
       { name: 'Cream', hex: '#F0EDE8' },
       { name: 'Green', hex: '#4A7C59' },
     ],
-    images: [IMG.ss_watch, IMG.awatch2],
+    images: [IMG.ss_watch],
   },
 
   {
@@ -1053,7 +965,7 @@ export const ACCESSORY_PRODUCTS: Product[] = [
       { name: 'Black', hex: '#1C1C1E' },
       { name: 'Silver', hex: '#C8C8CC' },
     ],
-    images: [IMG.ss_watch, IMG.awatch2],
+    images: [IMG.ss_watch],
   },
 
   {
@@ -1076,7 +988,7 @@ export const ACCESSORY_PRODUCTS: Product[] = [
       { name: 'Black', hex: '#1C1C1E' },
       { name: 'Silver', hex: '#C8C8CC' },
     ],
-    images: [IMG.ss_watch, IMG.awatch2],
+    images: [IMG.ss_watch],
   },
 
   {
@@ -1098,7 +1010,7 @@ export const ACCESSORY_PRODUCTS: Product[] = [
       { name: 'Black', hex: '#1C1C1E' },
       { name: 'Gray',  hex: '#8C8A8E' },
     ],
-    images: [IMG.ss_watch, IMG.awatch2],
+    images: [IMG.ss_watch],
   },
 
   // ════════════════════════════════════════════════
@@ -1125,7 +1037,7 @@ export const ACCESSORY_PRODUCTS: Product[] = [
       { name: 'Black', hex: '#1C1C1E' },
       { name: 'Silver', hex: '#C8C8CC' },
     ],
-    images: [IMG.ss_buds, IMG.airpods],
+    images: [IMG.ss_buds],
   },
 
   {
@@ -1148,7 +1060,7 @@ export const ACCESSORY_PRODUCTS: Product[] = [
       { name: 'Black', hex: '#1C1C1E' },
       { name: 'Silver', hex: '#C8C8CC' },
     ],
-    images: [IMG.ss_buds, IMG.airpods],
+    images: [IMG.ss_buds],
   },
 
   {
@@ -1170,7 +1082,7 @@ export const ACCESSORY_PRODUCTS: Product[] = [
       { name: 'White', hex: '#F5F5F5' },
       { name: 'Silver', hex: '#C8C8CC' },
     ],
-    images: [IMG.ss_buds, IMG.airpods],
+    images: [IMG.ss_buds],
   },
 
   {
@@ -1194,7 +1106,7 @@ export const ACCESSORY_PRODUCTS: Product[] = [
       { name: 'White',    hex: '#F5F5F5' },
       { name: 'Bora Purple', hex: '#6A4A8A' },
     ],
-    images: [IMG.ss_buds, IMG.airpods],
+    images: [IMG.ss_buds],
   },
 
   {
@@ -1217,7 +1129,7 @@ export const ACCESSORY_PRODUCTS: Product[] = [
       { name: 'Olive',    hex: '#5C6840' },
       { name: 'Lavender', hex: '#B0A0C8' },
     ],
-    images: [IMG.ss_buds, IMG.airpods],
+    images: [IMG.ss_buds],
   },
 
   {
@@ -1239,7 +1151,7 @@ export const ACCESSORY_PRODUCTS: Product[] = [
       { name: 'White', hex: '#F5F5F5' },
       { name: 'Graphite', hex: '#3A3A3C' },
     ],
-    images: [IMG.ss_buds, IMG.airpods],
+    images: [IMG.ss_buds],
   },
 
   {
@@ -1263,7 +1175,7 @@ export const ACCESSORY_PRODUCTS: Product[] = [
       { name: 'Pink Gold', hex: '#E8C0A0' },
       { name: 'Silver', hex: '#C8C8CC' },
     ],
-    images: [IMG.ss_watch, IMG.awatch2],
+    images: [IMG.ss_watch],
   },
 
   {
@@ -1284,7 +1196,7 @@ export const ACCESSORY_PRODUCTS: Product[] = [
       { name: 'White', hex: '#F5F5F5' },
       { name: 'Black', hex: '#1C1C1E' },
     ],
-    images: [IMG.ss_buds, IMG.airpods],
+    images: [IMG.ss_buds],
   },
 
   {
@@ -1303,7 +1215,7 @@ export const ACCESSORY_PRODUCTS: Product[] = [
       { storage: 'One Size', price: 15000 },
     ],
     colors: [{ name: 'White', hex: '#F5F5F5' }],
-    images: [IMG.pencil, IMG.magic_kb],
+    images: [],
   },
 
   // ════════════════════════════════════════════════
@@ -1333,7 +1245,7 @@ export const ACCESSORY_PRODUCTS: Product[] = [
       { name: 'Porcelain', hex: '#F0EDE8' },
       { name: 'Hazel',    hex: '#5C6840' },
     ],
-    images: [IMG.gp_watch, IMG.awatch2],
+    images: [],
   },
 
   {
@@ -1357,7 +1269,7 @@ export const ACCESSORY_PRODUCTS: Product[] = [
       { name: 'Porcelain', hex: '#F0EDE8' },
       { name: 'Hazel',    hex: '#5C6840' },
     ],
-    images: [IMG.gp_watch, IMG.awatch2],
+    images: [],
   },
 
   {
@@ -1381,7 +1293,7 @@ export const ACCESSORY_PRODUCTS: Product[] = [
       { name: 'Porcelain', hex: '#F0EDE8' },
       { name: 'Bay',      hex: '#6B97C2' },
     ],
-    images: [IMG.gp_watch, IMG.awatch2],
+    images: [],
   },
 
   {
@@ -1405,7 +1317,7 @@ export const ACCESSORY_PRODUCTS: Product[] = [
       { name: 'Porcelain', hex: '#F0EDE8' },
       { name: 'Mojito',   hex: '#A8D8A8' },
     ],
-    images: [IMG.ss_buds, IMG.airpods],
+    images: [],
   },
 
   // ════════════════════════════════════════════════════════════
