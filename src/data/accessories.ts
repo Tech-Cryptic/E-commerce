@@ -12,20 +12,19 @@ const SAMSUNG_ACC = (path: string) =>
 const IMG = {
   // Apple Tablets (verified local Apple PDP render)
   ipad:         '/images/apple-pdp/ipad-11-blue.webp',
-  ipad2:        APPLE('ipad-11th-select-wifi-yellow-202503'),
 
-  // Apple Watches — verified local Apple PDP renders where available
+  // Apple Watches — verified local Apple PDP renders
   awatch_ultra3: '/images/apple-pdp/watch-ultra-3.jpg',
   awatch_ultra2: '/images/apple-pdp/watch-ultra-2.png',
   awatch_s11_46: '/images/apple-pdp/watch-s11.jpg',
   awatch_s11_42: '/images/apple-pdp/watch-s11.jpg',
-  awatch_s10_46: APPLE('watch-case-46-aluminum-black-nc-s10_FV4'),
-  awatch_s10_42: APPLE('watch-case-42-aluminum-black-nc-s10_FV4'),
+  awatch_s10_46: '/images/apple-pdp/watch-s10.jpg',
+  awatch_s10_42: '/images/apple-pdp/watch-s10.jpg',
 
-  // Apple AirPods — verified local Apple PDP renders where available
+  // Apple AirPods — verified local Apple PDP renders
   airpods_pro3:  '/images/apple-pdp/airpods-pro-3.jpg',
   airpods_max2:  '/images/apple-pdp/airpods-max-2.png',
-  airpods_pro2:  APPLE('airpods-pro-2nd-gen-select-202309'),
+  airpods_pro2:  '/images/apple-pdp/airpods-pro-2.jpg',
   airpods_4_anc: '/images/apple-pdp/airpods-4.png',
   airpods_4:     '/images/apple-pdp/airpods-4.png',
 
@@ -42,9 +41,16 @@ const IMG = {
   ss_tab_s10_ultra: 'https://images.samsung.com/is/image/samsung/p6pim/africa_en/sm-x926bzadafa/gallery/africa-en-galaxy-tab-s10-ultra-sm-x920-sm-x926bzadafa-543688846?$1164_776_PNG$',
   ss_tab:           GSM('samsung-galaxy-tab-s10-fe'),
 
-  // Apple Accessories
-  pencil:        APPLE('apple-pencil-pro-select-202405'),
-  magic_kb:      APPLE('magic-keyboard-select-202401-space-gray'),
+  // Apple Accessories — verified local Apple Store renders
+  pencil_pro:       '/images/apple-pdp/apple-pencil-pro.jpg',
+  pencil_2:         '/images/apple-pdp/apple-pencil-2.jpg',
+  magic_kb_13_w:    '/images/apple-pdp/magic-kb-m4-13-white.jpg',
+  magic_kb_13_b:    '/images/apple-pdp/magic-kb-m4-13-black.jpg',
+  magic_kb_11_b:    '/images/apple-pdp/magic-kb-m4-11-black.jpg',
+  magic_kb_11_w:    '/images/apple-pdp/magic-kb-m4-11-white.jpg',
+  magic_kb_129_w:   '/images/apple-pdp/magic-kb-129-white.jpg',
+  magic_mouse_w:    '/images/apple-pdp/magic-mouse-white.jpg',
+  magic_mouse_b:    '/images/apple-pdp/magic-mouse-black.jpg',
 
   // Power products (generic Unsplash placeholders — exact product photos still needed)
   itel_power:    UNS('1609091839358-9b0e6c2e1d26'),
@@ -85,7 +91,7 @@ export const ACCESSORY_PRODUCTS: Product[] = [
       { name: 'Yellow', hex: '#F5D97F' },
       { name: 'Silver', hex: '#C8C8CC' },
     ],
-    images: [IMG.ipad, IMG.ipad2],
+    images: [IMG.ipad],
   },
 
   {
@@ -363,8 +369,8 @@ export const ACCESSORY_PRODUCTS: Product[] = [
     storageVariants: [
       { storage: 'One Size', price: 160000 },
     ],
-    colors: [{ name: 'White', hex: '#FAFAF8' }],
-    images: [IMG.pencil],
+    colors: [{ name: 'White', hex: '#FAFAF8', image: IMG.pencil_pro }],
+    images: [IMG.pencil_pro],
   },
 
   {
@@ -382,8 +388,8 @@ export const ACCESSORY_PRODUCTS: Product[] = [
     storageVariants: [
       { storage: 'One Size', price: 120000 },
     ],
-    colors: [{ name: 'White', hex: '#FAFAF8' }],
-    images: [IMG.pencil],
+    colors: [{ name: 'White', hex: '#FAFAF8', image: IMG.pencil_2 }],
+    images: [IMG.pencil_2],
   },
 
   {
@@ -402,10 +408,10 @@ export const ACCESSORY_PRODUCTS: Product[] = [
       { storage: 'One Size', price: 550000 },
     ],
     colors: [
-      { name: 'White', hex: '#FAFAF8' },
-      { name: 'Black', hex: '#1C1C1E' },
+      { name: 'White', hex: '#FAFAF8', image: IMG.magic_kb_13_w },
+      { name: 'Black', hex: '#1C1C1E', image: IMG.magic_kb_13_b },
     ],
-    images: [IMG.magic_kb],
+    images: [IMG.magic_kb_13_w, IMG.magic_kb_13_b],
   },
 
   {
@@ -424,10 +430,10 @@ export const ACCESSORY_PRODUCTS: Product[] = [
       { storage: 'One Size', price: 450000 },
     ],
     colors: [
-      { name: 'Black', hex: '#1C1C1E' },
-      { name: 'White', hex: '#FAFAF8' },
+      { name: 'Black', hex: '#1C1C1E', image: IMG.magic_kb_11_b },
+      { name: 'White', hex: '#FAFAF8', image: IMG.magic_kb_11_w },
     ],
-    images: [IMG.magic_kb],
+    images: [IMG.magic_kb_11_b, IMG.magic_kb_11_w],
   },
 
   {
@@ -446,10 +452,10 @@ export const ACCESSORY_PRODUCTS: Product[] = [
       { storage: 'One Size', price: 420000 },
     ],
     colors: [
-      { name: 'White', hex: '#FAFAF8' },
-      { name: 'Black', hex: '#1C1C1E' },
+      { name: 'White', hex: '#FAFAF8', image: IMG.magic_kb_129_w },
+      { name: 'Black', hex: '#1C1C1E', image: IMG.magic_kb_13_b },
     ],
-    images: [IMG.magic_kb],
+    images: [IMG.magic_kb_129_w, IMG.magic_kb_13_b],
   },
 
   {
@@ -469,10 +475,10 @@ export const ACCESSORY_PRODUCTS: Product[] = [
       { storage: 'One Size', price: 110000 },
     ],
     colors: [
-      { name: 'White / Silver', hex: '#FAFAF8' },
-      { name: 'Black / Space Gray', hex: '#1C1C1E' },
+      { name: 'White / Silver', hex: '#FAFAF8', image: IMG.magic_mouse_w },
+      { name: 'Black / Space Gray', hex: '#1C1C1E', image: IMG.magic_mouse_b },
     ],
-    images: [],
+    images: [IMG.magic_mouse_w, IMG.magic_mouse_b],
   },
 
   // ════════════════════════════════════════════════

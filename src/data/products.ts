@@ -28,12 +28,12 @@ const ELECTRONICS: Product[] = [
       { storage: '4TB',  price: null    },
     ],
     colors: [
-      { name: 'Space Black', hex: '#1C1C1E' },
-      { name: 'Silver',      hex: '#C8C8CC' },
+      { name: 'Space Black', hex: '#1C1C1E', image: '/images/apple-pdp/mbp16-spaceblack.jpg' },
+      { name: 'Silver',      hex: '#C8C8CC', image: '/images/apple-pdp/mbp16-silver.jpg' },
     ],
     images: [
-      'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/mbp16-spacblk-select-202310?wid=800&hei=800&fmt=jpeg&qlt=95',
-      'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/mbp16-silver-select-202310?wid=800&hei=800&fmt=jpeg&qlt=95',
+      '/images/apple-pdp/mbp16-spaceblack.jpg',
+      '/images/apple-pdp/mbp16-silver.jpg',
     ],
   },
   {
@@ -255,15 +255,17 @@ const ELECTRONICS: Product[] = [
       { storage: '256GB', price: null   },
     ],
     colors: [
-      { name: 'Alpine Green',    hex: '#4A7C59' },
+      { name: 'Alpine Green',    hex: '#4A7C59', image: '/images/iphones/iphone-13-pro/green/01.jpg' },
       { name: 'Sierra Blue',     hex: '#6B97C2' },
-      { name: 'Gold',            hex: '#D4B896' },
-      { name: 'Graphite',        hex: '#3A3A3C' },
-      { name: 'Silver',          hex: '#C8C8CC' },
+      { name: 'Gold',            hex: '#D4B896', image: '/images/apple-pdp/iphone-13-pro-gold.jpg' },
+      { name: 'Graphite',        hex: '#3A3A3C', image: '/images/apple-pdp/iphone-13-pro-graphite.jpg' },
+      { name: 'Silver',          hex: '#C8C8CC', image: '/images/apple-pdp/iphone-13-pro-silver.jpg' },
     ],
     images: [
-      'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone-13-pro-sierrablue-select?wid=800&hei=800&fmt=jpeg&qlt=95',
-      'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone-13-pro-alpinegreen-select?wid=800&hei=800&fmt=jpeg&qlt=95',
+      '/images/apple-pdp/iphone-13-pro-graphite.jpg',
+      '/images/apple-pdp/iphone-13-pro-silver.jpg',
+      '/images/apple-pdp/iphone-13-pro-gold.jpg',
+      '/images/iphones/iphone-13-pro/green/01.jpg',
     ],
   },
   {

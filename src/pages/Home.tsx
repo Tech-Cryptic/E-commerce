@@ -26,8 +26,9 @@ const brands = [
   'EcoFlow', 'Anker', 'Baseus', 'Itel',
 ];
 
-// ─── Hero slides — full-bleed responsive banners (desktop + mobile) ──────────
+// ─── Hero slides — rock-solid flex/grid layout (visible on mobile & desktop) ──
 interface HeroSlide {
+  eyebrow: string;
   headline: string;
   sub: string;
   ctaLabel: string;
@@ -36,78 +37,59 @@ interface HeroSlide {
   ctaSecTo: string;
   bg: string;
   accentColor: string;
-  glow: string;
   theme: 'light' | 'dark';
-  layout: 'fullbleed' | 'split';
-  desktopImage: string;
-  mobileImage?: string;
-  phoneAlt: string;
+  images: { src: string; alt: string; className?: string }[];
   blendMultiply?: boolean;
 }
 
 const heroSlides: HeroSlide[] = [
   {
-    headline: 'iPhone 18 Pro & Pro Max',
-    sub: 'A20 Pro chip. Variable aperture camera. Built for what\'s next.',
+    eyebrow: 'Apple 2026 Lineup',
+    headline: 'iPhone 18 Pro, Pro Max & Duo.',
+    sub: 'A20 Pro chip. Variable aperture camera. Apple\'s first foldable — all brand new.',
     ctaLabel: 'Shop iPhone 18',
     ctaTo: '/products?category=Phones&brand=Apple',
     ctaSecLabel: 'Compare Models',
     ctaSecTo: '/compare',
     bg: '#f5f5f7',
     accentColor: '#6b1e2f',
-    glow: 'radial-gradient(ellipse at 50% 45%, rgba(107,30,47,0.08) 0%, transparent 65%)',
     theme: 'light',
-    layout: 'fullbleed',
-    desktopImage: '/images/hero/iphone-18-pro-desktop.jpg',
-    mobileImage: '/images/hero/iphone-18-pro-mobile.jpg',
-    phoneAlt: 'iPhone 18 Pro Burgundy',
+    images: [
+      { src: '/images/apple-pdp/iphone-18-pro-max-burgundy.jpg', alt: 'iPhone 18 Pro Max Burgundy', className: 'w-[30%] max-w-[200px] md:max-w-[240px] z-20' },
+      { src: '/images/apple-pdp/iphone-duo-nightsky.jpg',        alt: 'iPhone Duo Foldable',        className: 'w-[38%] max-w-[260px] md:max-w-[300px] z-30' },
+      { src: '/images/apple-pdp/iphone-18-pro-glacier.jpg',      alt: 'iPhone 18 Pro Glacier',      className: 'w-[28%] max-w-[185px] md:max-w-[220px] z-20' },
+    ],
   },
   {
-    headline: 'Meet iPhone Duo.',
-    sub: 'Apple\'s first foldable. 7.6″ inner display. Grade 5 titanium.',
-    ctaLabel: 'Explore iPhone Duo',
-    ctaTo: '/product/iphone-duo',
-    ctaSecLabel: 'Shop All Apple',
-    ctaSecTo: '/products?category=Phones&brand=Apple',
-    bg: '#f5f5f7',
-    accentColor: '#1a3dc4',
-    glow: 'radial-gradient(ellipse at 70% 50%, rgba(26,61,196,0.08) 0%, transparent 65%)',
-    theme: 'light',
-    layout: 'fullbleed',
-    desktopImage: '/images/hero/iphone-duo-desktop.jpg',
-    mobileImage: '/images/hero/iphone-duo-mobile.jpg',
-    phoneAlt: 'iPhone Duo Foldable',
-  },
-  {
+    eyebrow: 'Samsung Flagship',
     headline: 'Galaxy S26 Series.',
     sub: 'Next-gen Galaxy AI. Titanium precision. S Pen built in.',
     ctaLabel: 'Shop Samsung',
     ctaTo: '/products?category=Phones&brand=Samsung',
     ctaSecLabel: 'Sell or Swap',
     ctaSecTo: '/sell',
-    bg: 'linear-gradient(135deg, #060d1f 0%, #0f1f4a 50%, #1a3dc4 100%)',
+    bg: 'linear-gradient(135deg, #060d1f 0%, #0f1f4a 52%, #1a3dc4 100%)',
     accentColor: '#f5a623',
-    glow: 'radial-gradient(ellipse at 72% 45%, rgba(99,149,255,0.38) 0%, transparent 60%)',
     theme: 'dark',
-    layout: 'split',
-    desktopImage: '/images/hero/galaxy-s26-ultra.png',
-    phoneAlt: 'Samsung Galaxy S26 Ultra',
+    images: [
+      { src: '/images/hero/galaxy-s26-ultra.png', alt: 'Samsung Galaxy S26 Ultra', className: 'max-h-[260px] md:max-h-[430px] w-auto' },
+    ],
   },
   {
+    eyebrow: 'Signature Sound',
     headline: 'JBL PartyBox 310.',
-    sub: '240W RMS power. Dynamic light show. 18 hours of pure sound.',
+    sub: '240W RMS power. Dynamic light show. 18 hours of pure portable sound.',
     ctaLabel: 'Shop JBL Audio',
     ctaTo: '/product/jbl-partybox-310',
     ctaSecLabel: 'All Speakers',
     ctaSecTo: '/products?category=Audio',
     bg: 'linear-gradient(135deg, #f7f7f9 0%, #ffffff 55%, #fff0e5 100%)',
     accentColor: '#f96900',
-    glow: 'radial-gradient(ellipse at 72% 50%, rgba(249,105,0,0.16) 0%, transparent 62%)',
     theme: 'light',
-    layout: 'split',
-    desktopImage: '/images/apple-pdp/jbl-partybox-310.png',
-    phoneAlt: 'JBL PartyBox 310 Speaker',
     blendMultiply: true,
+    images: [
+      { src: '/images/apple-pdp/jbl-partybox-310.png', alt: 'JBL PartyBox 310 Speaker', className: 'max-h-[260px] md:max-h-[430px] w-auto' },
+    ],
   },
 ];
 
@@ -119,28 +101,28 @@ const feedBanners = [
     brand: 'Apple',
     title: 'iPhone 18 Pro Max',
     sub: 'A20 Pro. Variable aperture. 3 000 nits.',
-    image: 'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone-18-pro-finish-select-202609-6-9inch-black?wid=600&hei=400&fmt=jpeg&qlt=90',
+    image: '/images/apple-pdp/iphone-18-pro-max-burgundy.jpg',
     bg: '#1d1d1f',
     textColor: '#f5f5f7',
-    to: '/products?category=Phones&brand=Apple',
+    to: '/product/iphone-18-pro-max',
   },
   {
     brand: 'Apple',
     title: 'iPhone 18 Pro',
     sub: 'Compact. Powerful. Pro.',
-    image: 'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone-18-pro-finish-select-202609-6-3inch-glacier?wid=600&hei=400&fmt=jpeg&qlt=90',
+    image: '/images/apple-pdp/iphone-18-pro-glacier.jpg',
     bg: '#1a2d3d',
     textColor: '#f5f5f7',
-    to: '/products?category=Phones&brand=Apple',
+    to: '/product/iphone-18-pro',
   },
   {
     brand: 'Apple',
     title: 'iPhone Duo',
     sub: 'Apple\'s first foldable. Titanium. 7.6-inch inner screen.',
-    image: 'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone-duo-finish-select-202610-7-6inch-nightsky?wid=600&hei=400&fmt=jpeg&qlt=90',
+    image: '/images/apple-pdp/iphone-duo-nightsky.jpg',
     bg: '#0d1a2e',
     textColor: '#f5f5f7',
-    to: '/products?category=Phones&brand=Apple',
+    to: '/product/iphone-duo',
   },
   {
     brand: 'Google',
@@ -158,34 +140,34 @@ const feedBanners = [
     image: '/images/hero/galaxy-s26-ultra.png',
     bg: '#1a2342',
     textColor: '#ffffff',
-    to: '/products?category=Phones&brand=Samsung',
-  },
-  {
-    brand: 'Samsung',
-    title: 'Galaxy Z Flip 7',
-    sub: 'Flip into something new.',
-    image: 'https://images.samsung.com/is/image/samsung/p6pim/uk/2507/gallery/uk-galaxy-z-flip7-sm-f741bzkgeub-thumb-540218610?wid=600&hei=400&fmt=jpeg&qlt=90',
-    bg: '#2d1b4e',
-    textColor: '#ffffff',
-    to: '/products?category=Phones&brand=Samsung',
-  },
-  {
-    brand: 'JBL',
-    title: 'Premium Audio',
-    sub: 'Feel every beat.',
-    image: 'https://images.unsplash.com/photo-1545454675-3531b543be5d?auto=format&fit=crop&q=90&w=600&h=400',
-    bg: '#f96900',
-    textColor: '#ffffff',
-    to: '/products?category=Audio',
+    to: '/product/samsung-s26-ultra',
   },
   {
     brand: 'Apple',
-    title: 'MacBook Pro M4',
+    title: 'iPhone 17 Pro Max',
+    sub: 'Cosmic Orange. A19 Pro power.',
+    image: '/images/apple-pdp/iphone-17-pro-max-orange.jpg',
+    bg: '#2c1810',
+    textColor: '#ffffff',
+    to: '/product/iphone-17-pro-max',
+  },
+  {
+    brand: 'JBL',
+    title: 'JBL PartyBox 310',
+    sub: '240W sound. Feel every beat.',
+    image: '/images/apple-pdp/jbl-partybox-310.png',
+    bg: '#f96900',
+    textColor: '#ffffff',
+    to: '/product/jbl-partybox-310',
+  },
+  {
+    brand: 'Apple',
+    title: 'MacBook Pro M3 Max',
     sub: 'Built for what\'s next.',
-    image: 'https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&q=90&w=600&h=400',
+    image: '/images/apple-pdp/mbp16-spaceblack.jpg',
     bg: '#1d1d1f',
     textColor: '#f5f5f7',
-    to: '/products?category=Laptops&brand=Apple',
+    to: '/product/macbook-m3-max',
   },
 ];
 
@@ -266,104 +248,65 @@ export default function Home() {
       />
 
       <main>
-        {/* ── HERO: Responsive Full-Bleed & Split Showcase Carousel ─────────── */}
-        <section className="relative w-full overflow-hidden min-h-[560px] h-[82vh] max-h-[780px] md:h-[86vh]">
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={heroIndex}
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.55, ease: 'easeInOut' }}
-              className="absolute inset-0"
-              style={{ background: slide.bg }}
-            >
-              {/* Decorative radial glow */}
-              <div className="absolute inset-0" style={{ background: slide.glow }} />
-
-              {/* Full-bleed desktop/mobile banner imagery */}
-              {slide.layout === 'fullbleed' && (
-                <picture className="absolute inset-0 w-full h-full">
-                  {slide.mobileImage && (
-                    <source media="(max-width: 767px)" srcSet={slide.mobileImage} />
-                  )}
-                  <img
-                    src={slide.desktopImage}
-                    alt={slide.phoneAlt}
-                    className="w-full h-full object-contain object-top md:object-center pt-4 pb-44 md:pt-0 md:pb-24"
-                  />
-                </picture>
-              )}
-
-              {/* Bottom fade for clean contrast behind copy */}
-              <div
-                className="absolute bottom-0 inset-x-0 h-56 md:h-44 pointer-events-none"
-                style={{
-                  background: slide.theme === 'light'
-                    ? 'linear-gradient(to top, rgba(245,245,247,0.96) 35%, rgba(245,245,247,0) 100%)'
-                    : 'linear-gradient(to top, rgba(6,13,31,0.75) 20%, rgba(6,13,31,0) 100%)',
-                }}
-              />
-            </motion.div>
-          </AnimatePresence>
-
-          {/* Split-layout product cutout — visible on BOTH mobile & desktop */}
-          <AnimatePresence mode="wait">
-            {slide.layout === 'split' && (
+        {/* ── HERO: Responsive Flex/Grid Showcase Carousel ─────────────────── */}
+        <section
+          className="relative w-full overflow-hidden transition-colors duration-500"
+          style={{ background: slide.bg }}
+        >
+          <div className="max-w-7xl mx-auto px-6 md:px-14 pt-8 pb-16 md:py-16 lg:py-20 min-h-[540px] md:min-h-[560px] flex items-center">
+            <AnimatePresence mode="wait">
               <motion.div
-                key={`split-${heroIndex}`}
-                initial={{ opacity: 0, x: 40, scale: 0.96 }}
-                animate={{ opacity: 1, x: 0, scale: 1 }}
-                exit={{ opacity: 0, x: 24, scale: 0.96 }}
-                transition={{ duration: 0.65, delay: 0.1, ease: 'easeOut' }}
-                className="absolute inset-x-0 top-6 h-[48%] md:inset-x-auto md:left-auto md:right-[4%] md:top-1/2 md:-translate-y-1/2 md:w-[46%] md:h-[80%] z-10 flex items-center justify-center pointer-events-none px-6"
+                key={heroIndex}
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -12 }}
+                transition={{ duration: 0.4, ease: 'easeOut' }}
+                className="w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center"
               >
-                <img
-                  src={slide.desktopImage}
-                  alt={slide.phoneAlt}
-                  className={`max-h-full max-w-full w-auto object-contain ${
-                    slide.blendMultiply ? 'mix-blend-multiply' : ''
-                  }`}
-                  style={{
-                    filter: slide.theme === 'dark'
-                      ? 'drop-shadow(0 28px 54px rgba(0,0,0,0.55))'
-                      : 'drop-shadow(0 24px 40px rgba(0,0,0,0.12))',
-                  }}
-                />
-              </motion.div>
-            )}
-          </AnimatePresence>
+                {/* Product Visual — shown first on mobile, right side on desktop */}
+                <div className="order-1 lg:order-2 lg:col-span-7 flex items-center justify-center gap-2 sm:gap-4 min-h-[220px] sm:min-h-[280px] md:min-h-[380px] px-2">
+                  {slide.images.map((img, i) => (
+                    <img
+                      key={`${heroIndex}-${i}`}
+                      src={img.src}
+                      alt={img.alt}
+                      className={`object-contain select-none ${
+                        slide.blendMultiply ? 'mix-blend-multiply' : ''
+                      } ${img.className || 'max-h-[280px] md:max-h-[420px] w-auto'}`}
+                      style={
+                        slide.theme === 'dark'
+                          ? { filter: 'drop-shadow(0 24px 48px rgba(0,0,0,0.55))' }
+                          : undefined
+                      }
+                    />
+                  ))}
+                </div>
 
-          {/* Text overlay — bottom-left anchored, adapts contrast to light/dark slide */}
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={`text-${heroIndex}`}
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -14 }}
-              transition={{ duration: 0.5, delay: 0.08 }}
-              className="absolute inset-0 flex items-end pb-14 md:pb-20 z-20 pointer-events-none"
-            >
-              <div className="max-w-7xl mx-auto px-6 md:px-14 w-full">
-                <div className="max-w-xl pointer-events-auto">
+                {/* Copy & CTAs — cleanly below image on mobile, left side on desktop */}
+                <div className="order-2 lg:order-1 lg:col-span-5 text-center lg:text-left">
+                  <p
+                    className={`text-xs font-extrabold uppercase tracking-[0.18em] mb-3 ${
+                      slide.theme === 'light' ? 'text-gray-500' : 'text-white/70'
+                    }`}
+                  >
+                    {slide.eyebrow}
+                  </p>
                   <h1
-                    className={`text-3xl sm:text-5xl md:text-6xl font-black leading-[1.06] mb-3 tracking-tight ${
+                    className={`text-3xl sm:text-5xl lg:text-6xl font-black leading-[1.06] mb-4 tracking-tight ${
                       slide.theme === 'light' ? 'text-[#111111]' : 'text-white'
                     }`}
-                    style={slide.theme === 'dark' ? { textShadow: '0 2px 24px rgba(0,0,0,0.45)' } : undefined}
+                    style={slide.theme === 'dark' ? { textShadow: '0 2px 24px rgba(0,0,0,0.4)' } : undefined}
                   >
                     {slide.headline}
                   </h1>
-
                   <p
-                    className={`text-sm sm:text-base md:text-lg mb-6 leading-relaxed max-w-md ${
+                    className={`text-sm sm:text-base md:text-lg mb-7 leading-relaxed max-w-md mx-auto lg:mx-0 ${
                       slide.theme === 'light' ? 'text-gray-600' : 'text-white/80'
                     }`}
                   >
                     {slide.sub}
                   </p>
-
-                  <div className="flex flex-wrap gap-3">
+                  <div className="flex flex-wrap gap-3 justify-center lg:justify-start">
                     <Link
                       to={slide.ctaTo}
                       className="inline-flex items-center gap-2 px-6 py-3 rounded-full font-bold text-white text-sm transition-all hover:scale-105 hover:opacity-90 shadow-lg"
@@ -383,9 +326,9 @@ export default function Home() {
                     </Link>
                   </div>
                 </div>
-              </div>
-            </motion.div>
-          </AnimatePresence>
+              </motion.div>
+            </AnimatePresence>
+          </div>
 
           {/* Slide indicators — bottom centre */}
           <div className="absolute bottom-5 left-1/2 -translate-x-1/2 flex gap-2 z-30">
@@ -407,9 +350,9 @@ export default function Home() {
           <button
             aria-label="Previous slide"
             onClick={() => { prevHero(); resetHeroTimer(); }}
-            className={`absolute left-3 md:left-5 top-1/2 -translate-y-1/2 z-30 w-10 h-10 md:w-11 md:h-11 rounded-full flex items-center justify-center transition-all backdrop-blur-sm ${
+            className={`absolute left-2 md:left-5 top-1/2 -translate-y-1/2 z-30 w-9 h-9 md:w-11 md:h-11 rounded-full flex items-center justify-center transition-all backdrop-blur-sm ${
               slide.theme === 'light'
-                ? 'bg-white/80 border border-black/10 text-[#111111] hover:bg-white shadow-sm'
+                ? 'bg-white/85 border border-black/10 text-[#111111] hover:bg-white shadow-sm'
                 : 'bg-black/30 border border-white/20 text-white hover:bg-black/50'
             }`}
           >
@@ -418,9 +361,9 @@ export default function Home() {
           <button
             aria-label="Next slide"
             onClick={() => { nextHero(); resetHeroTimer(); }}
-            className={`absolute right-3 md:right-5 top-1/2 -translate-y-1/2 z-30 w-10 h-10 md:w-11 md:h-11 rounded-full flex items-center justify-center transition-all backdrop-blur-sm ${
+            className={`absolute right-2 md:right-5 top-1/2 -translate-y-1/2 z-30 w-9 h-9 md:w-11 md:h-11 rounded-full flex items-center justify-center transition-all backdrop-blur-sm ${
               slide.theme === 'light'
-                ? 'bg-white/80 border border-black/10 text-[#111111] hover:bg-white shadow-sm'
+                ? 'bg-white/85 border border-black/10 text-[#111111] hover:bg-white shadow-sm'
                 : 'bg-black/30 border border-white/20 text-white hover:bg-black/50'
             }`}
           >
